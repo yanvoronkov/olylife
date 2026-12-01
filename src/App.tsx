@@ -62,12 +62,16 @@ export default function App() {
       // 2. Сбор данных трекинга (fbclid, UTM-метки, _fbc, _fbp, eventId)
       const trackingData = getTrackingPayload();
       const isBishkekOrKg = isKg || city.id === "bishkek";
-      const webhookUrl = isBishkekOrKg
-        ? "https://automations.inetskills.ru/webhook/olylife-nuriza-lead"
-        : (import.meta.env.VITE_LEAD_WEBHOOK_URL ||
-           "https://automations.inetskills.ru/webhook/olylife-lead");
+      const language = isKg ? "kg" : "ru";
+      const siteKey = city.id === "bishkek" && language === "kg" ? "kg" : city.id;
+      const webhookUrl =
+        import.meta.env.VITE_LEAD_WEBHOOK_URL ||
+        "https://automations.inetskills.ru/webhook/olylife-lead";
+      const eventSourceUrl =
+        typeof window !== "undefined" ? window.location.href : trackingData.eventSourceUrl;
 
       const payload = {
+        site_key: siteKey,
         name: formData.name.trim(),
         phone: formData.phone.trim(),
         profession: formData.profession || "Не указана",
@@ -75,11 +79,12 @@ export default function App() {
         cityName: city.cityName,
         countryName: city.countryName,
         timeZone: city.timeZone,
-        language: isKg ? "kg" : "ru",
+        language,
         source: formData.source || "Website Form",
+        eventSourceUrl,
         tracking: {
           ...trackingData,
-          eventSourceUrl: typeof window !== "undefined" ? window.location.href : trackingData.eventSourceUrl,
+          eventSourceUrl,
           referrer: typeof document !== "undefined" ? document.referrer : trackingData.referrer,
         },
       };
@@ -117,7 +122,7 @@ export default function App() {
             .ym === "function"
         ) {
           (window as unknown as { ym: (id: number, action: string, target: string) => void }).ym(
-            103911648,
+            city.yandexMetrikaId,
             "reachGoal",
             "lead_form_submitted"
           );

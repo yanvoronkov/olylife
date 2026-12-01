@@ -28,6 +28,8 @@ export interface CityConfig {
   coworkingAlt: string;
   coworkingTitle: string;
   successModalManagerCity: string;
+  metaPixelId: string;
+  yandexMetrikaId: number;
 }
 
 export const CITIES_CONFIG: Record<CityId, CityConfig> = {
@@ -54,6 +56,8 @@ export const CITIES_CONFIG: Record<CityId, CityConfig> = {
     coworkingAlt: "Бьюти-коворкинг и демонстрационное пространство OlyLife в центре Ташкента",
     coworkingTitle: "Демонстрационный зал и бьюти-пространство OlyLife в центре Ташкента",
     successModalManagerCity: "в Ташкенте",
+    metaPixelId: "1420624392253746",
+    yandexMetrikaId: 103911648,
   },
   bishkek: {
     id: "bishkek",
@@ -78,6 +82,8 @@ export const CITIES_CONFIG: Record<CityId, CityConfig> = {
     coworkingAlt: "Демонстрационный зал и бьюти-пространство OlyLife в центре Бишкека",
     coworkingTitle: "Демонстрационный зал и бьюти-пространство OlyLife в центре Бишкека",
     successModalManagerCity: "в Бишкеке",
+    metaPixelId: "1916610452642409",
+    yandexMetrikaId: 103911648,
   },
   almaty: {
     id: "almaty",
@@ -102,6 +108,8 @@ export const CITIES_CONFIG: Record<CityId, CityConfig> = {
     coworkingAlt: "Демонстрационный зал и бьюти-пространство OlyLife в центре Алматы",
     coworkingTitle: "Демонстрационный зал и бьюти-пространство OlyLife в центре Алматы",
     successModalManagerCity: "в Алматы",
+    metaPixelId: "1420624392253746",
+    yandexMetrikaId: 103911648,
   },
   bali: {
     id: "bali",
@@ -126,6 +134,8 @@ export const CITIES_CONFIG: Record<CityId, CityConfig> = {
     coworkingAlt: "Демонстрационный зал и бьюти-пространство OlyLife на Бали",
     coworkingTitle: "Демонстрационный зал и бьюти-пространство OlyLife на Бали",
     successModalManagerCity: "на Бали",
+    metaPixelId: "1420624392253746",
+    yandexMetrikaId: 103911648,
   },
 };
 

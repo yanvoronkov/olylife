@@ -181,7 +181,7 @@ export function buildWhatsAppUrl(lead?: AstanaLeadFormData): string {
 }
 
 /**
- * Отправляет данные лида на сервер OlyLife (/api/lead) и n8n webhook,
+ * Отправляет данные лида в единый n8n webhook,
  * инициирует аналитические события и возвращает fallback ссылку в WhatsApp.
  *
  * @param lead Данные формы заявки
@@ -198,34 +198,32 @@ export async function submitAstanaLead(
   trackMetaBrowserLead(tracking.eventId, lead);
   trackYandexGoal('lead_form_submit');
 
+  const eventSourceUrl =
+    typeof window !== 'undefined' ? window.location.href : tracking.eventSourceUrl;
+
   const payload: AstanaLeadSubmitPayload = {
+    site_key: 'astana',
+    city: 'astana',
+    language: 'ru',
+    name: lead.name.trim(),
+    phone: lead.phone.trim(),
+    source: lead.source || 'yarkozhivi.space/astana/',
+    eventId: tracking.eventId,
+    eventSourceUrl,
+    fbc: tracking.fbc,
+    fbp: tracking.fbp,
+    utm_source: tracking.utm_source,
+    utm_medium: tracking.utm_medium,
+    utm_campaign: tracking.utm_campaign,
+    utm_content: tracking.utm_content,
+    utm_term: tracking.utm_term,
     lead,
     tracking,
-    city: 'astana',
     clinic: ASTANA_CLINIC_CONFIG.clinicFullName,
     submittedAt: new Date().toISOString(),
   };
 
-  // 1. Отправка на локальный сервер OlyLife (/api/lead) для Telegram и Server CAPI
-  try {
-    void fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: lead.name,
-        phone: lead.phone,
-        profession: 'Клиника OSAM (Астана)',
-        city: 'astana',
-        source: lead.source || 'yarkozhivi.space/astana/',
-        notes: `Клиника OSAM / Умай, ул. Бокейхана 16/3. Оффер: 50% скидка (5 000 ₸).`,
-        tracking,
-      }),
-    }).catch((err) => console.warn('API lead dispatch warning:', err));
-  } catch (e) {
-    console.warn('API lead catch:', e);
-  }
-
-  // 2. Отправка на webhook n8n
+  // Отправка в единый webhook n8n
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 6000);

@@ -70,9 +70,23 @@ export interface AstanaTrackingData {
 }
 
 export interface AstanaLeadSubmitPayload {
+  readonly site_key: string;
+  readonly city: string;
+  readonly language: string;
+  readonly name: string;
+  readonly phone: string;
+  readonly source: string;
+  readonly eventId: string;
+  readonly eventSourceUrl: string;
+  readonly fbc?: string;
+  readonly fbp?: string;
+  readonly utm_source?: string;
+  readonly utm_medium?: string;
+  readonly utm_campaign?: string;
+  readonly utm_content?: string;
+  readonly utm_term?: string;
   readonly lead: AstanaLeadFormData;
   readonly tracking: AstanaTrackingData;
-  readonly city: string;
   readonly clinic: string;
   readonly submittedAt: string;
 }

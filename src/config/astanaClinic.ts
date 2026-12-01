@@ -42,10 +42,10 @@ export const ASTANA_CLINIC_CONFIG: ClinicConfig = {
   },
   webhookUrl:
     import.meta.env.VITE_LEAD_WEBHOOK_URL ||
-    'https://automations.inetskills.ru/webhook/osam-lead',
+    'https://automations.inetskills.ru/webhook/olylife-lead',
   metaPixelId:
     import.meta.env.VITE_META_PIXEL_ID || '1420624392253746',
-  yandexMetrikaId: Number(import.meta.env.VITE_YANDEX_METRIKA_ID) || 99999999,
+  yandexMetrikaId: Number(import.meta.env.VITE_YANDEX_METRIKA_ID) || 103911648,
 };
 
 /**
