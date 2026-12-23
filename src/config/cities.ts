@@ -111,6 +111,32 @@ export const CITIES_CONFIG: Record<CityId, CityConfig> = {
     metaPixelId: "1420624392253746",
     yandexMetrikaId: 103911648,
   },
+  "astana-saule": {
+    id: "astana-saule",
+    cityName: "Астана",
+    cityNameGenitive: "Астаны",
+    cityNamePrepositional: "в Астане",
+    countryName: "Казахстан",
+    flag: "🇰🇿",
+    phoneCode: "+7",
+    phonePlaceholder: "+7 (701) 123-45-67 или @username",
+    currency: "KZT",
+    timeZone: "Asia/Almaty",
+    timeZoneLabel: "ALMT",
+    tgTag: "АСТАНА 🇰🇿",
+    navbarCenterBadge: "В центре Астаны",
+    navbarRightBadge: "Впервые в Казахстане",
+    logoAlt: "OlyLife Казахстан логотип",
+    heroTitleCity: "Астаны 🇰🇿",
+    formTitle: "🎁 Запишитесь на бесплатный тест-драйв в Астане",
+    videoTitle: "Видеопрезентация бизнес-модели и оборудования OlyLife в Астане",
+    coworkingImg: beautyCoworkingAlmaty,
+    coworkingAlt: "Демонстрационный зал и бьюти-пространство OlyLife в центре Астаны",
+    coworkingTitle: "Демонстрационный зал и бьюти-пространство OlyLife в центре Астаны",
+    successModalManagerCity: "в Астане",
+    metaPixelId: "1420624392253746",
+    yandexMetrikaId: 103911648,
+  },
   bali: {
     id: "bali",
     cityName: "Бали",
@@ -151,6 +177,10 @@ export function getCurrentCity(): CityConfig {
 
     if (datasetCity === "bali" || path.includes("/bali")) {
       return CITIES_CONFIG.bali;
+    }
+
+    if (datasetCity === "astana-saule" || path.includes("/astana-saule")) {
+      return CITIES_CONFIG["astana-saule"];
     }
 
     if (datasetCity === "almaty" || path.includes("/almaty")) {

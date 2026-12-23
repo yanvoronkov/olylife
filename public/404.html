@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>404 — Страница не найдена</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(circle at top right, #d7efe2 0%, #f0f7f2 45%, #e6f2eb 100%);
+        color: #0a2b1d;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        padding: 48px 36px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        box-shadow: 0 24px 60px -16px rgba(10, 43, 29, 0.14);
+      }
+      .code {
+        font-size: clamp(64px, 14vw, 96px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: #0e6244;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(22px, 5vw, 28px);
+        font-weight: 800;
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+      p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: #355447;
+        margin-bottom: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 28px;
+        border-radius: 16px;
+        background: linear-gradient(90deg, #0e6244, #137a55);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 24px -8px rgba(14, 98, 68, 0.45);
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+      .btn:hover {
+        opacity: 0.94;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="code">404</div>
+      <h1>Страница не найдена</h1>
+      <p>
+        Такого адреса не существует или страница была перенесена. Проверьте правильность ссылки.
+      </p>
+      <a class="btn" href="/">Перейти на главную</a>
+    </main>
+  </body>
+</html>

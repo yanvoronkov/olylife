@@ -1,6 +1,6 @@
 import { TrackingData } from "./utils/tracking";
 
-export type CityId = "tashkent" | "bishkek" | "almaty" | "bali";
+export type CityId = "tashkent" | "bishkek" | "almaty" | "astana-saule" | "bali";
 
 export interface LeadFormData {
   name: string;

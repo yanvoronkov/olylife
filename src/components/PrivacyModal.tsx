@@ -16,7 +16,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, cit
   const currentLocale = locale || getCurrentLocale();
   const isKg = currentLocale === "kg";
   const isBali = city?.id === "bali";
-  const isAlmaty = city?.id === "almaty";
+  const isAlmaty = city?.id === "almaty" || city?.id === "astana-saule";
   const isBishkek = city?.id === "bishkek" || isKg;
 
   return (

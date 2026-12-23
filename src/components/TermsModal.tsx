@@ -16,17 +16,20 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose, city, l
   const currentLocale = locale || getCurrentLocale();
   const isKg = currentLocale === "kg";
   const isBali = city?.id === "bali";
+  const isAstanaSaule = city?.id === "astana-saule";
   const isAlmaty = city?.id === "almaty";
   const isBishkek = city?.id === "bishkek" || isKg;
   
   const locationWithCountry = isBali
     ? "на Бали (Индонезия)"
+    : isAstanaSaule
+    ? "в Астане (Республика Казахстан)"
     : isAlmaty
     ? "в Алматы (Республика Казахстан)"
     : isBishkek
       ? "в Бишкеке (Кыргызская Республика)"
       : "в Ташкенте (Республика Узбекистан)";
-  const locationCity = isBali ? "на Бали" : isAlmaty ? "в Алматы" : isBishkek ? "в Бишкеке" : "в Ташкенте";
+  const locationCity = isBali ? "на Бали" : isAstanaSaule ? "в Астане" : isAlmaty ? "в Алматы" : isBishkek ? "в Бишкеке" : "в Ташкенте";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fadeIn">

@@ -83,8 +83,8 @@ export function formatFlexiblePhone(
     return res;
   }
 
-  // 4. Kazakhstan (+7) formatting when preferredCity is "almaty"
-  if (preferredCity === "almaty") {
+  // 4. Kazakhstan (+7) formatting when preferredCity is "almaty" or "astana-saule"
+  if (preferredCity === "almaty" || preferredCity === "astana-saule") {
     let local = digits;
 
     // Remove leading 8 if 11 digits (Kazakhstan domestic dialing prefix)

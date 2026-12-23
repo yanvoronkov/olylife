@@ -20,6 +20,7 @@ export default defineConfig(() => {
           kg: path.resolve(__dirname, 'kg/index.html'),
           almaty: path.resolve(__dirname, 'almaty/index.html'),
           astana: path.resolve(__dirname, 'astana/index.html'),
+          astanaSaule: path.resolve(__dirname, 'astana-saule/index.html'),
           astanaImidzhpro: path.resolve(__dirname, 'astana-imidzhpro/index.html'),
           bali: path.resolve(__dirname, 'bali/index.html'),
         },

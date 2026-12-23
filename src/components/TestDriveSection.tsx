@@ -77,6 +77,8 @@ export const TestDriveSection: React.FC<TestDriveSectionProps> = ({
             <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EBF7F0] text-[#0E5E2B] border border-[#C3EBD4] mb-3">
               {city.id === "bali"
                 ? "БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ НА БАЛИ"
+                : city.id === "astana-saule"
+                ? "БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ В АСТАНЕ"
                 : city.id === "almaty"
                 ? "БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ В АЛМАТЫ"
                 : (isKg ? translations?.testDrive?.badge : `БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ В ${city.cityName.toUpperCase()}`) || `БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ В ${city.cityName.toUpperCase()}`}
@@ -87,6 +89,8 @@ export const TestDriveSection: React.FC<TestDriveSectionProps> = ({
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
               {city.id === "bali"
                 ? "Приезжайте в наше демо-пространство на Бали, пройдите сеанс, задайте уточняющие вопросы, и мы обсудим персональный план запуска под ваш график."
+                : city.id === "astana-saule"
+                ? "Приезжайте в наше демо-пространство в центре Астаны, пройдите сеанс, задайте уточняющие вопросы, и мы обсудим персональный план запуска под ваш график."
                 : city.id === "almaty"
                 ? "Приезжайте в наше демо-пространство в центре Алматы, пройдите сеанс, задайте уточняющие вопросы, и мы обсудим персональный план запуска под ваш график."
                 : (isKg

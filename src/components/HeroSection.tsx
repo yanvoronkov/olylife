@@ -73,8 +73,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   // Video source & poster
-  const videoSrc = translations?.hero?.videoSrc || "https://video.inetskills.ru/oliylife_presentation.mp4";
-  const videoPoster = translations?.hero?.videoPoster || videoPreviewImg;
+  const isAstanaSaule = city.id === "astana-saule";
+  const videoSrc = isAstanaSaule
+    ? "/videos/saule_presentation.mp4"
+    : (translations?.hero?.videoSrc || "https://video.inetskills.ru/oliylife_presentation.mp4");
+  const videoPoster = isAstanaSaule
+    ? "/videos/saule_poster.jpg"
+    : (translations?.hero?.videoPoster || videoPreviewImg);
 
   return (
     <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#F0F7F2] via-[#EAF4ED] to-[#F0F7F2] text-slate-900">
@@ -121,7 +126,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Heading Above Video */}
             <div className="w-full mb-3 flex items-center">
               <h3 className="text-base sm:text-lg font-bold text-slate-950 leading-tight">
-                {translations?.hero?.videoHeading || "🎬 Посмотрите 5-минутное видео о бизнес-модели"}
+                {isAstanaSaule
+                  ? "🎬 Посмотрите короткое видео о бизнес-модели"
+                  : (translations?.hero?.videoHeading || "🎬 Посмотрите 5-минутное видео о бизнес-модели")}
               </h3>
             </div>
 

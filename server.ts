@@ -339,6 +339,12 @@ async function startServer() {
     res.redirect(301, "/astana-imidzhpro/" + query);
   });
 
+  // Canonical redirect for Astana Saule subfolder (preserves query & UTM parameters)
+  app.get(/^\/astana-saule$/, (req, res) => {
+    const query = req.url.includes("?") ? req.url.substring(req.url.indexOf("?")) : "";
+    res.redirect(301, "/astana-saule/" + query);
+  });
+
   // Canonical redirect for Astana subfolder (preserves query & UTM parameters)
   app.get(/^\/astana$/, (req, res) => {
     const query = req.url.includes("?") ? req.url.substring(req.url.indexOf("?")) : "";
@@ -367,42 +373,48 @@ async function startServer() {
     res.redirect(301, "/kg/" + query);
   });
 
-  // Vite middleware in dev mode
+  // Vite middleware in dev mode (MPA mode so unknown URLs return 404 instead of index.html)
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa",
+      appType: "mpa",
     });
     app.use(vite.middlewares);
+    app.use((req, res) => {
+      res.status(404).sendFile(path.join(process.cwd(), "public", "404.html"));
+    });
   } else {
     const distPath = path.join(process.cwd(), "dist");
+    const notFoundHtml = path.join(distPath, "404.html");
     app.use(express.static(distPath));
-    app.get("/bali*", (req, res) => {
-      const baliHtml = path.join(distPath, "bali", "index.html");
-      res.sendFile(baliHtml);
-    });
-    app.get("/astana-imidzhpro*", (req, res) => {
-      const imidzhproHtml = path.join(distPath, "astana-imidzhpro", "index.html");
-      res.sendFile(imidzhproHtml);
-    });
-    app.get("/astana*", (req, res) => {
-      const astanaHtml = path.join(distPath, "astana", "index.html");
-      res.sendFile(astanaHtml);
-    });
-    app.get("/almaty*", (req, res) => {
-      const almatyHtml = path.join(distPath, "almaty", "index.html");
-      res.sendFile(almatyHtml);
-    });
-    app.get("/kg*", (req, res) => {
-      const kgHtml = path.join(distPath, "kg", "index.html");
-      res.sendFile(kgHtml);
-    });
-    app.get("/bishkek*", (req, res) => {
-      const bishkekHtml = path.join(distPath, "bishkek", "index.html");
-      res.sendFile(bishkekHtml);
-    });
-    app.get("*", (req, res) => {
+
+    app.get("/", (_req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
+    });
+    app.get(/^\/bali\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "bali", "index.html"));
+    });
+    app.get(/^\/astana-saule\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "astana-saule", "index.html"));
+    });
+    app.get(/^\/astana-imidzhpro\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "astana-imidzhpro", "index.html"));
+    });
+    app.get(/^\/astana\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "astana", "index.html"));
+    });
+    app.get(/^\/almaty\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "almaty", "index.html"));
+    });
+    app.get(/^\/kg\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "kg", "index.html"));
+    });
+    app.get(/^\/bishkek\/$/, (_req, res) => {
+      res.sendFile(path.join(distPath, "bishkek", "index.html"));
+    });
+
+    app.use((_req, res) => {
+      res.status(404).sendFile(notFoundHtml);
     });
   }
 
