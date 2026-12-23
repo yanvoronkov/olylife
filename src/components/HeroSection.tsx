@@ -75,10 +75,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // Video source & poster
   const isAstanaSaule = city.id === "astana-saule";
   const videoSrc = isAstanaSaule
-    ? "/videos/saule_presentation.mp4"
+    ? "/videos/saule_presentation.mp4?v=2"
     : (translations?.hero?.videoSrc || "https://video.inetskills.ru/oliylife_presentation.mp4");
   const videoPoster = isAstanaSaule
-    ? "/videos/saule_poster.jpg"
+    ? "/videos/saule_poster.jpg?v=2"
     : (translations?.hero?.videoPoster || videoPreviewImg);
 
   return (
