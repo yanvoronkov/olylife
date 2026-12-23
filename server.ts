@@ -333,6 +333,12 @@ async function startServer() {
     res.redirect(301, "/bali/" + query);
   });
 
+  // Canonical redirect for Astana Imidzh Pro subfolder (preserves query & UTM parameters)
+  app.get(/^\/astana-imidzhpro$/, (req, res) => {
+    const query = req.url.includes("?") ? req.url.substring(req.url.indexOf("?")) : "";
+    res.redirect(301, "/astana-imidzhpro/" + query);
+  });
+
   // Canonical redirect for Astana subfolder (preserves query & UTM parameters)
   app.get(/^\/astana$/, (req, res) => {
     const query = req.url.includes("?") ? req.url.substring(req.url.indexOf("?")) : "";
@@ -374,6 +380,10 @@ async function startServer() {
     app.get("/bali*", (req, res) => {
       const baliHtml = path.join(distPath, "bali", "index.html");
       res.sendFile(baliHtml);
+    });
+    app.get("/astana-imidzhpro*", (req, res) => {
+      const imidzhproHtml = path.join(distPath, "astana-imidzhpro", "index.html");
+      res.sendFile(imidzhproHtml);
     });
     app.get("/astana*", (req, res) => {
       const astanaHtml = path.join(distPath, "astana", "index.html");
