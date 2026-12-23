@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Play, ArrowRight, User, Phone, Briefcase, ShieldCheck, Sparkles, Droplets } from "lucide-react";
+import { Play, ArrowRight, User, Phone, Briefcase, ShieldCheck, Sparkles, Droplets, Volume2, VolumeX } from "lucide-react";
 import { PROFESSION_OPTIONS } from "../data";
 import { LeadFormData } from "../types";
 import { CityConfig } from "../config/cities";
@@ -38,6 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   // Interactive VSL State
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleStartVideo = () => {
@@ -45,6 +46,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     if (videoRef.current) {
       videoRef.current.play();
     }
+  };
+
+  const handleTogglePlay = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      void videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleToggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsMuted(videoRef.current.muted);
   };
 
   const [isProfessionOpen, setIsProfessionOpen] = useState(false);
@@ -75,10 +94,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // Video source & poster
   const isAstanaSaule = city.id === "astana-saule";
   const videoSrc = isAstanaSaule
-    ? "/videos/saule_presentation.mp4?v=2"
+    ? "/videos/saule_presentation.mp4?v=4"
     : (translations?.hero?.videoSrc || "https://video.inetskills.ru/oliylife_presentation.mp4");
   const videoPoster = isAstanaSaule
-    ? "/videos/saule_poster.jpg?v=2"
+    ? "/videos/saule_poster.jpg?v=3"
     : (translations?.hero?.videoPoster || videoPreviewImg);
 
   return (
@@ -124,15 +143,85 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-7 flex flex-col items-center w-full">
 
             {/* Heading Above Video */}
-            <div className="w-full mb-3 flex items-center">
-              <h3 className="text-base sm:text-lg font-bold text-slate-950 leading-tight">
+            <div className={`w-full mb-3 flex items-center ${isAstanaSaule ? "justify-center" : ""}`}>
+              <h3 className={`text-base sm:text-lg font-bold text-slate-950 leading-tight ${isAstanaSaule ? "text-center" : ""}`}>
                 {isAstanaSaule
                   ? "🎬 Посмотрите короткое видео о бизнес-модели"
                   : (translations?.hero?.videoHeading || "🎬 Посмотрите 5-минутное видео о бизнес-модели")}
               </h3>
             </div>
 
-            {/* Sleek Modern Video Frame in Accent OlyLife Green */}
+            {isAstanaSaule ? (
+              /* Vertical iPhone Titanium Mockup (matching /astana-imidzhpro/) */
+              <div className="relative w-full max-w-[285px] sm:max-w-[310px] aspect-[9/19.2] rounded-[52px] p-[9px] sm:p-[10px] bg-gradient-to-tr from-[#6E7378] via-[#A5ABB0] to-[#E2E6EA] shadow-[0_30px_70px_-12px_rgba(15,23,42,0.45),0_0_0_1px_rgba(255,255,255,0.5)_inset,0_0_0_1px_rgba(0,0,0,0.15)] select-none my-1">
+                {/* Hardware side buttons */}
+                <div className="absolute -left-[4.5px] top-24 w-[4px] h-7 bg-gradient-to-r from-[#8C9197] to-[#B0B5BA] rounded-l-xs shadow-xs" />
+                <div className="absolute -left-[4.5px] top-35 w-[4px] h-12 bg-gradient-to-r from-[#8C9197] to-[#B0B5BA] rounded-l-xs shadow-xs" />
+                <div className="absolute -left-[4.5px] top-50 w-[4px] h-12 bg-gradient-to-r from-[#8C9197] to-[#B0B5BA] rounded-l-xs shadow-xs" />
+                <div className="absolute -right-[4.5px] top-36 w-[4px] h-16 bg-gradient-to-l from-[#8C9197] to-[#B0B5BA] rounded-r-xs shadow-xs" />
+
+                {/* OLED Bezel */}
+                <div className="w-full h-full rounded-[43px] p-[2.5px] bg-[#0E1013] relative flex flex-col justify-between overflow-hidden shadow-inner">
+                  {/* Dynamic Island */}
+                  <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-22 h-[18px] bg-black rounded-full z-30 flex items-center justify-between px-2 shadow-sm">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#181D26] border border-[#2B3240]" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/90 animate-pulse" />
+                  </div>
+
+                  {/* Screen area */}
+                  <div
+                    className="relative w-full h-full rounded-[41px] overflow-hidden bg-black cursor-pointer group"
+                    onClick={handleTogglePlay}
+                  >
+                    <video
+                      ref={videoRef}
+                      src={videoSrc}
+                      poster={videoPoster}
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => setIsPlaying(true)}
+                      onPause={() => setIsPlaying(false)}
+                      onEnded={() => setIsPlaying(false)}
+                      className="w-full h-full object-cover"
+                    />
+
+                    {/* Play Overlay */}
+                    {!isPlaying && (
+                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 flex flex-col items-center justify-center gap-2 transition-all">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-[#1E9646] via-[#22A44E] to-[#25A852] text-white flex items-center justify-center shadow-2xl shadow-black/50 transform group-hover:scale-110 transition-transform">
+                          <Play className="w-8 h-8 fill-current ml-1" />
+                        </div>
+                        <span className="text-white text-xs sm:text-sm font-semibold tracking-wide drop-shadow-md">
+                          Смотреть видео
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Mute Toggle */}
+                    <button
+                      type="button"
+                      onClick={handleToggleMute}
+                      className="absolute bottom-5 right-4 z-20 p-2.5 rounded-full bg-black/60 text-white hover:bg-black/80 backdrop-blur-md transition-colors cursor-pointer"
+                      title={isMuted ? "Включить звук" : "Выключить звук"}
+                      aria-label="Переключить звук"
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-4 h-4 text-rose-400" />
+                      ) : (
+                        <Volume2 className="w-4 h-4 text-emerald-400" />
+                      )}
+                    </button>
+
+                    {/* Subtle glass sheen */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10 pointer-events-none rounded-[41px]" />
+                  </div>
+
+                  {/* Home Bar */}
+                  <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-28 h-1 bg-white/40 rounded-full z-20" />
+                </div>
+              </div>
+            ) : (
+            /* Sleek Modern Video Frame in Accent OlyLife Green */
             <div className="w-full relative rounded-3xl p-1.5 sm:p-2.5 bg-gradient-to-tr from-[#0E5E2B] via-[#1E9646] to-[#25A852] border border-[#25A852]/50 shadow-2xl shadow-[#1E9646]/30 overflow-hidden">
               <div className="relative aspect-video rounded-2xl bg-slate-950 overflow-hidden shadow-inner">
 
@@ -184,9 +273,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               </div>
             </div>
+            )}
 
             {/* Trust Elements Under Video */}
-            <div className="w-full flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-start gap-2 sm:gap-x-4 sm:gap-y-2 pt-3.5 text-slate-600 text-xs sm:text-sm font-medium">
+            <div className={`w-full flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center ${isAstanaSaule ? "justify-center" : "justify-start"} gap-2 sm:gap-x-4 sm:gap-y-2 pt-3.5 text-slate-600 text-xs sm:text-sm font-medium`}>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#1E9646] shrink-0" />
                 <span>{translations?.hero?.trustCards?.guarantee || "Сертифицированная продукция и официальная гарантия"}</span>
